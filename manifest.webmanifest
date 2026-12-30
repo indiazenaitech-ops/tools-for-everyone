@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Tools for Everyone",
+  "short_name": "Tools",
+  "description": "190+ free tools for work, study, home and play. No sign-up, no ads, and your files never leave your device. Money and dates follow your country.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07161b",
+  "theme_color": "#0b4f5c",
+  "icons": [
+    {
+      "src": "shared/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "shared/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "shared/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

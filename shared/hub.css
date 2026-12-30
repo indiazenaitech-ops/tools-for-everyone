@@ -1,0 +1,208 @@
+/* Navigation tiles (home page + topic pages) and the layout of the topic pages under /free/<id>/.
+   Loaded after edu.css. Logical properties only, so Urdu (right-to-left) mirrors by itself.
+   Motion is transform/opacity only and is switched off by prefers-reduced-motion. */
+
+/* ---------- navigation tiles ---------- */
+.nav-sec { margin: 26px 0 0; }
+.nav-sec > h2, .hub-h { font-size: 1.12rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.nav-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); }
+.nav-tile { position: relative; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 1px 2px rgba(20, 30, 35, .04);
+  transition: transform .15s, box-shadow .15s, border-color .15s; overflow: hidden; }
+.nav-tile::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--cat, var(--primary)); opacity: .85; }
+.nav-tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--cat, var(--primary)) 50%, var(--border)); box-shadow: var(--shadow); }
+.nav-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nt-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem; line-height: 1;
+  background: color-mix(in srgb, var(--cat, var(--primary)) 14%, var(--surface)); transition: transform .25s cubic-bezier(.2, .8, .2, 1.4); }
+.nav-tile:hover .nt-ic { transform: scale(1.1) rotate(-5deg); }
+.nt-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nt-tx b { font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.nt-tx span { color: var(--muted); font-size: .84rem; line-height: 1.35; overflow-wrap: anywhere; }
+.nt-n { flex: none; min-width: 28px; padding: 2px 8px; border-radius: 999px; text-align: center; font-size: .78rem; font-weight: 700; color: var(--muted);
+  background: var(--surface-2); font-family: "Noto Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+/* "Who are you?": bigger, friendlier tiles */
+.nt-who { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.nt-who .nav-tile { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 14px 12px; min-height: 0;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cat) 11%, var(--surface)), var(--surface) 70%); }
+.nt-who .nav-tile::before { display: none; }
+.nt-who .nt-ic { width: 46px; height: 46px; font-size: 1.6rem; background: var(--surface); box-shadow: 0 1px 3px rgba(20, 30, 35, .1); }
+.nav-all { margin: 16px 0 0; text-align: center; }
+[dir="rtl"] .nav-all .arrow, [dir="rtl"] .hub-app .go { display: inline-block; transform: scaleX(-1); }
+:root[lang="ur"] .nt-tx b, :root[lang="ur"] .nt-tx span, :root[lang="ur"] .nav-sec > h2, :root[lang="ur"] .hub-h { line-height: 2; }
+@media (max-width: 600px) {
+  .nav-sec { margin-top: 22px; }
+  .nav-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nav-tile { gap: 9px; padding: 9px 10px; min-height: 62px; border-radius: 12px; }
+  .nt-ic { width: 36px; height: 36px; font-size: 1.25rem; border-radius: 10px; }
+  .nt-tx b { font-size: .9rem; }
+  .nt-tx span { font-size: .76rem; }
+  .nt-n { position: absolute; top: 6px; inset-inline-end: 6px; min-width: 0; padding: 0 6px; font-size: .68rem; background: transparent; }
+  .nt-task .nt-tx, .nt-cat .nt-tx, .hub-more .nt-tx { padding-inline-end: 14px; }
+  .nt-who .nav-tile { padding: 11px 11px 10px; gap: 6px; }
+  .nt-who .nt-ic { width: 40px; height: 40px; font-size: 1.4rem; }
+}
+@media (max-width: 340px) { .nav-tiles { grid-template-columns: 1fr; } }
+
+/* links to the other language versions (real links for search engines and for people) */
+.site-langs { margin: 34px 0 0; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+.site-langs h2 { font-size: .9rem; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+.site-langs p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.site-langs a { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  text-decoration: none; font-weight: 600; font-size: .9rem; }
+.site-langs a:hover { border-color: var(--primary); color: var(--primary); }
+.site-langs a[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+
+/* ---------- topic pages ---------- */
+.hub-page .edu-main { padding-top: 12px; }
+.hub-crumbs { font-size: .88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.hub-crumbs a { color: var(--primary); font-weight: 700; text-decoration: none; }
+.hub-crumbs a:hover { text-decoration: underline; }
+.hub-head { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cat, var(--primary)) 25%, var(--border));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--cat, var(--primary)) 12%, var(--surface)), var(--surface) 65%); }
+.hub-ic { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 2.2rem; line-height: 1; background: var(--surface);
+  box-shadow: 0 2px 8px rgba(20, 30, 35, .1); }
+.hub-head h1 { font-size: clamp(1.3rem, 3vw, 1.85rem); line-height: 1.25; margin: 0 0 6px; letter-spacing: -.01em; }
+.hub-intro { margin: 0; color: var(--muted); max-width: 78ch; font-size: 1rem; }
+.hub-filter { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; }
+@media (scripting: none) { .hub-filter { display: none; } }        /* the box is in the page from the start; it needs the script */
+.hub-filter:focus-within { border-color: var(--primary); }
+.hub-filter input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; box-shadow: none; outline: none; min-height: 46px; font-size: 1rem; padding: 0 4px; border-radius: 0; }
+.hub-filter-n { flex: none; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.hub-h { margin-top: 22px; }
+.hub-apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.hub-apps > li { display: flex; min-width: 0; }
+.hub-apps > li[hidden] { display: none; }
+.hub-app { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 1px 2px rgba(20, 30, 35, .04); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.hub-app:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--cat, var(--primary)) 50%, var(--border)); box-shadow: var(--shadow); }
+.hub-app:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hub-app .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.55rem; line-height: 1;
+  background: color-mix(in srgb, var(--cat, var(--primary)) 13%, var(--surface)); }
+.hub-app .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hub-app .tx b { font-size: 1rem; line-height: 1.3; }
+.hub-app .tx span { color: var(--muted); font-size: .86rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-app .go { flex: none; color: var(--cat, var(--primary)); font-weight: 800; font-size: 1.1rem; }
+.hub-guides .hub-h a, #charts-h a { color: inherit; text-decoration: none; padding: 0; border: 0; background: none; display: inline; }
+#charts-h a:hover { text-decoration: underline; }
+.hub-guides ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.hub-guides a { display: block; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.4; }
+.hub-guides a:hover { border-color: var(--primary); color: var(--primary); }
+:root[lang="ur"] .hub-guides a { line-height: 2; }
+.hub-guides .hub-short { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+@media (max-width: 600px) { .hub-guides ul { grid-template-columns: 1fr; } .hub-guides .hub-short { grid-template-columns: 1fr 1fr; } }
+.hub-more { margin-top: 30px; }
+.hub-safe { margin-top: 30px; }
+.hub-safe h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.hub-safe p { margin: 0; color: var(--muted); }
+/* the "all tools" page: jump chips, then one block per category */
+.hub-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.hub-jump .chip { text-decoration: none; color: var(--text); }
+.hub-jump .chip .tiny { color: var(--muted); }
+.hub-group { margin-top: 26px; scroll-margin-top: 70px; }
+.hub-group[hidden] { display: none; }
+.hub-group > h2 { font-size: 1.12rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.hub-group > h2 a { color: inherit; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--cat) 60%, transparent); }
+.hub-group > h2 a:hover { color: var(--primary); }
+.hub-count { font-size: .78rem; font-weight: 700; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 1px 9px; font-family: "Noto Sans", system-ui, sans-serif; }
+:root[lang="ur"] .hub-head h1, :root[lang="ur"] .hub-app .tx b, :root[lang="ur"] .hub-app .tx span, :root[lang="ur"] .hub-group > h2, :root[lang="ur"] .hub-intro { line-height: 2; }
+@media (max-width: 600px) {
+  .hub-head { flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; }
+  .hub-ic { width: 50px; height: 50px; font-size: 1.7rem; border-radius: 14px; }
+  .hub-intro { font-size: .95rem; }
+  .hub-apps { grid-template-columns: 1fr; gap: 8px; }
+  .hub-app { padding: 10px 12px; gap: 10px; }
+  .hub-app .ic { width: 40px; height: 40px; font-size: 1.35rem; }
+  .hub-app .tx span { -webkit-line-clamp: 2; }
+  .hub-jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 6px; scrollbar-width: none; }
+  .hub-jump::-webkit-scrollbar { display: none; }
+  .hub-jump .chip { flex: none; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-tile, .nt-ic, .hub-app { transition: none; } .nav-tile:hover, .hub-app:hover { transform: none; } }
+@media print { .site-langs, .hub-more, .hub-safe, .hub-jump { display: none !important; } .hub-apps { grid-template-columns: 1fr 1fr; } }
+
+/* 3D icons on the tiles (December 2026; Microsoft Fluent Emoji 3D, MIT licence, 96 px WebP in shared/img/hub3d/) */
+.nt-ic.nt-3d, .nt-who .nt-ic.nt-3d { background: none; box-shadow: none; width: 48px; height: 48px; }
+.nt-3d img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 4px rgba(20, 30, 35, .18)); }
+@media (max-width: 600px) { .nt-ic.nt-3d, .nt-who .nt-ic.nt-3d { width: 40px; height: 40px; } }
+
+/* Depth (December 2026): tiles are raised slabs that tilt towards the pointer (edu.js sets --rx/--ry/--mx/--my),
+   with a moving sheen, and their 3D icon lifts off the card. Mouse only; nothing moves with reduced motion. */
+.nav-tile, .hub-app { transform-style: preserve-3d; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 3px 0 -1px color-mix(in srgb, var(--cat, var(--primary)) 22%, var(--border)), 0 16px 26px -18px rgba(20, 30, 35, .45);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .2s; }
+.nav-tile::after, .hub-app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .7), transparent 55%); }
+.hub-app { position: relative; }
+.nav-tile:hover, .hub-app:hover { transform: translateY(-5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 5px 0 -1px color-mix(in srgb, var(--cat, var(--primary)) 30%, var(--border)), 0 26px 34px -18px rgba(20, 30, 35, .5); }
+.nav-tile.t3d, .hub-app.t3d { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .08s linear, box-shadow .3s, border-color .2s; }
+.nav-tile:hover::after, .hub-app:hover::after { opacity: 1; }
+.nav-tile .nt-ic, .hub-app .ic { transition: transform .4s cubic-bezier(.2, .8, .2, 1.4); }
+.nav-tile:hover .nt-ic, .hub-app:hover .ic { transform: translateZ(30px) translateY(-4px) scale(1.16) rotate(-5deg); }
+.nt-ic.nt-3d img, .nt-who .nt-ic.nt-3d img { filter: drop-shadow(0 6px 6px rgba(20, 30, 35, .28)); transition: filter .4s; }
+.nav-tile:hover .nt-3d img { filter: drop-shadow(0 14px 10px rgba(20, 30, 35, .26)); }
+.nt-who .nt-ic.nt-3d { width: 60px; height: 60px; margin-top: -4px; }
+.hub-app .ic.i3d img { width: 100%; height: 100%; }
+.hub-app:hover .ic.i3d img { transform: none; }
+:root[data-theme="dark"] .nav-tile, :root[data-theme="dark"] .hub-app { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 0 -1px rgba(0, 0, 0, .5), 0 16px 26px -18px rgba(0, 0, 0, .8); }
+:root[data-theme="dark"] .nav-tile::after, :root[data-theme="dark"] .hub-app::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .1), transparent 55%); }
+@media (max-width: 600px) { .nt-who .nt-ic.nt-3d { width: 50px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .nav-tile.t3d, .hub-app.t3d, .nav-tile:hover .nt-ic, .hub-app:hover .ic { transform: none; } }
+
+/* New look (19 Dec 2026): flat dark/paper cards with a fine border instead of raised slabs; a saffron glow follows
+   the pointer and the 3D icon still lifts. Overrides the "Depth" block above. */
+.nav-tile, .hub-app { border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 1px 2px rgba(18, 20, 24, .04); }
+.nav-tile::before { opacity: 0; }
+.nav-tile::after, .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%); }
+.nav-tile:hover, .hub-app:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 18px 36px -22px var(--glow); }
+.nav-tile.t3d, .hub-app.t3d { transform: perspective(900px) rotateX(calc(var(--rx, 0deg) * .6)) rotateY(calc(var(--ry, 0deg) * .6)) translateY(-3px); }
+:root[data-theme="dark"] .nav-tile, :root[data-theme="dark"] .hub-app { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+:root[data-theme="dark"] .nav-tile:hover, :root[data-theme="dark"] .hub-app:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 44px -22px var(--glow); }
+:root[data-theme="dark"] .nav-tile::after, :root[data-theme="dark"] .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav-tile, :root:not([data-theme="light"]) .hub-app { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+  :root:not([data-theme="light"]) .nav-tile:hover, :root:not([data-theme="light"]) .hub-app:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 44px -22px var(--glow); }
+  :root:not([data-theme="light"]) .nav-tile::after, :root:not([data-theme="light"]) .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%); }
+}
+/* "Who are you?" in the new look: plain cards with a bigger 3D icon and title, the first one lit in saffron */
+.nt-who .nav-tile { background: var(--surface); min-height: 150px; padding: 18px 16px 14px; justify-content: flex-end; }
+.nt-who .nav-tile:first-child { background: linear-gradient(140deg, var(--surface) 45%, color-mix(in srgb, var(--primary) 16%, var(--surface))); }
+.nt-who .nt-ic.nt-3d { width: 66px; height: 66px; margin: 0 0 auto; }
+.nt-who .nt-tx b { font-size: 1.12rem; font-weight: 600; }
+@media (max-width: 600px) { .nt-who .nav-tile { min-height: 128px; } .nt-who .nt-ic.nt-3d { width: 52px; height: 52px; } }
+
+/* Glass tiles with the tool's own drawing (26 Dec 2026, shared/tiles.js): the drawing on top, name and one sentence below; on a phone the drawing is at the
+   side. Until the drawing is there (or without scripts) the tile shows the tool's icon in the same place, so nothing jumps. */
+.hub-apps:has(> li > .art) { grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+.hub-app.art { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; border-color: color-mix(in srgb, var(--holo) 24%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--holo) 9%, var(--surface)), var(--surface) 72%); }
+.hub-app.art:hover, .hub-app.art:focus-visible { border-color: color-mix(in srgb, var(--holo) 60%, var(--border)); }
+.hub-app.art .ic { position: relative; width: 100%; height: 148px; border-radius: 0; background: radial-gradient(75% 85% at 50% 46%, color-mix(in srgb, var(--holo) 13%, transparent), transparent 72%), radial-gradient(circle, color-mix(in srgb, var(--holo) 26%, transparent) .7px, transparent 1.1px) 50% 50% / 17px 17px;
+  border-bottom: 1px solid color-mix(in srgb, var(--holo) 16%, var(--border)); }
+.hub-app.art .ic img { width: 62px; height: 62px; transition: opacity .3s; }
+.hub-app.art .ic canvas { position: absolute; inset: 0; margin: auto; height: 86%; width: auto; aspect-ratio: 1; animation: art-in .5s both; }
+.hub-app.art-on .ic img { opacity: 0; }
+.hub-app.art:hover .ic { transform: none; }
+.hub-app.art .tx { padding: 13px 16px 16px; gap: 4px; }
+.hub-app.art .tx b { font-size: 1.04rem; } .hub-app.art .tx span { -webkit-line-clamp: 2; }
+.hub-app.art .go { position: absolute; inset-block-start: 10px; inset-inline-end: 12px; color: var(--holo-ink); opacity: 0; transition: opacity .2s; }
+.hub-app.art:hover .go { opacity: 1; }
+:root[data-theme="light"] .hub-app.art { background: linear-gradient(180deg, color-mix(in srgb, var(--holo) 10%, #fff), #fff 72%); }
+@keyframes art-in { from { opacity: 0; } }
+@media (max-width: 600px) {
+  .hub-apps:has(> li > .art) { grid-template-columns: 1fr; gap: 10px; }
+  .hub-app.art { flex-direction: row; min-height: 104px; background: linear-gradient(90deg, color-mix(in srgb, var(--holo) 10%, var(--surface)), var(--surface) 60%); }
+  :root[lang="ur"] .hub-app.art { background: linear-gradient(270deg, color-mix(in srgb, var(--holo) 10%, var(--surface)), var(--surface) 60%); }
+  .hub-app.art .ic { flex: 0 0 104px; width: 104px; height: auto; min-height: 104px; border-bottom: 0; border-inline-end: 1px solid color-mix(in srgb, var(--holo) 16%, var(--border)); }
+  .hub-app.art .ic img { width: 48px; height: 48px; }
+  .hub-app.art .ic canvas { width: 92px; height: 92px; }
+  .hub-app.art .tx { align-self: center; padding: 10px 14px; } .hub-app.art .go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-app.art .ic canvas { animation: none; } }
+@media print { .hub-app.art .ic { height: 60px; } .hub-app.art .ic canvas { display: none; } .hub-app.art-on .ic img { opacity: 1; } }
+
+/* the other tiles and blocks of these pages: the same glass */
+.hub-head { background: linear-gradient(140deg, color-mix(in srgb, var(--holo) 12%, var(--surface)), color-mix(in srgb, var(--surface) 80%, transparent) 65%); border-color: color-mix(in srgb, var(--holo) 28%, var(--border)); }
+.nav-tile, .hub-app:not(.art), .hub-guides a { background: linear-gradient(180deg, color-mix(in srgb, var(--cat, var(--primary)) 7%, var(--surface)), var(--surface)); border-color: color-mix(in srgb, var(--cat, var(--primary)) 20%, var(--border)); }
