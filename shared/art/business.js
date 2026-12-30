@@ -14,22 +14,22 @@
     'barcode-label-maker': function (g) {
       var y = g.mix(.86, 1.38, g.wave(3.4)), w = [2, 1, 3, 1, 2, 1, 1, 3, 1, 2], x = -.42;
       g.arc(0, -.82, .07, 2.6, 6.8, { a: .5 }).at(0, -.8, .05 * Math.sin(g.t * 1.257), 1, function () {
-        g.line(0, .02, 0, .2, { a: .6 }).poly(-.3, .06, .3, .06, .62, .36, .62, 1.62, -.62, 1.62, -.62, .36, { w: .045, fill: .08 }).ring(0, .25, .07).text('₹99', 0, .56, .36);
+        g.line(0, .02, 0, .2, { a: .6 }).poly(-.3, .06, .3, .06, .62, .36, .62, 1.62, -.62, 1.62, -.62, .36, { w: .045, fill: .08 }).ring(0, .25, .07).text('$99', 0, .56, .36);
         w.forEach(function (b) { g.box(x + b * .0165, 1.12, b * .033, .56, 0, { w: 0, fill: .9 }); x += b * .033 + .042; });
         g.line(-.74, y, .74, y, { hi: 1, w: .045 });
       });
     },
     'cash-counter': function (g) {
       var s = g.steps(6, 1.1), i = s[0], u = i < 4 ? g.ease(s[1] * 1.25) : 0, n = Math.min(4, i) + (i < 4 && u >= 1 ? 1 : 0), out = i === 5 ? 1 - g.ease(s[1] * 1.6) : 1, k;
-      g.line(-.84, .88, .84, .88, { w: .045, a: .7 }).text('₹' + n * 500, 0, -.68, .42, { hi: 1, a: i === 5 ? out : i ? 1 : g.ease(s[1] * 4) });
+      g.line(-.84, .88, .84, .88, { w: .045, a: .7 }).text('$' + n * 500, 0, -.68, .42, { hi: 1, a: i === 5 ? out : i ? 1 : g.ease(s[1] * 4) });
       for (k = 0; k < Math.min(4, i); k++) g.box(0, .78 - k * .17, 1.5, .12, .03, { w: .035, fill: .3, a: out });
-      function note(y, h, a) { g.box(0, y, 1.5, h, .05, { w: .04, fill: .12, a: a }); g.x.save(); g.x.translate(0, y); g.x.scale(1, h / .74); g.ring(0, 0, .22, { hi: 1, a: a }).text('₹', 0, 0, .28, { hi: 1, a: a }).ring(-.55, 0, .06, { a: a }).ring(.55, 0, .06, { a: a }); g.x.restore(); }
+      function note(y, h, a) { g.box(0, y, 1.5, h, .05, { w: .04, fill: .12, a: a }); g.x.save(); g.x.translate(0, y); g.x.scale(1, h / .74); g.ring(0, 0, .22, { hi: 1, a: a }).text('$', 0, 0, .28, { hi: 1, a: a }).ring(-.55, 0, .06, { a: a }).ring(.55, 0, .06, { a: a }); g.x.restore(); }
       if (i < 4) note(g.mix(-.04, .78 - i * .17, u), g.mix(.74, .12, u), 1); if (i < 3 || i === 5) note(-.04, .74, i ? Math.max(0, s[1] - .4) * 1.7 : Math.max(0, s[1] - .6) * 2.5);
     },
     'gst-calculator': function (g) {
       var u = g.loop(7), e = part(g, u, .06, .22) * (1 - part(g, u, .86, .98)), f = part(g, u, .26, .4) * (1 - part(g, u, .74, .86)), a = -1.35, b = -.2, m = (a + b) / 2, X = -.14, Y = .16, R = .7;
       function slice(p, q, d, o) { var h = (p + q) / 2, x = X + Math.cos(m) * .26 * e + Math.cos(h) * d, y = Y + Math.sin(m) * .26 * e + Math.sin(h) * d; g.x.beginPath(); g.x.moveTo(x, y); g.x.arc(x, y, R, p, q); g.x.closePath(); g.done(o); }
-      g.x.beginPath(); g.x.moveTo(X, Y); g.x.arc(X, Y, R, b, a + 6.2832); g.x.closePath(); g.done({ w: .045, fill: .14 }); g.text('₹', X - .22, Y + .18, .62);
+      g.x.beginPath(); g.x.moveTo(X, Y); g.x.arc(X, Y, R, b, a + 6.2832); g.x.closePath(); g.done({ w: .045, fill: .14 }); g.text('$', X - .22, Y + .18, .62);
       slice(a, m, 0, { hi: 1, w: .04, fill: .3 }); slice(m, b, .16 * f, { hi: 1, w: .04, fill: .3 });
       g.text('%', -.68, -.68, .36, { a: .7 });
     },
@@ -38,14 +38,14 @@
       g.clip(0, .2, 2, 1.5, function () { g.at(0, y, 0, 1, function () {
         for (i = 0; i <= 10; i++) z.push(-.55 + i * .11, i % 2 ? .06 : -.03); z.push(.55, -1.6); g.line(z, { w: .04, a: a });
         g.x.beginPath(); for (i = 0; i < 3; i++) g.line(-.4, -1.14 + i * .17, i % 2 ? -.02 : .08, -1.14 + i * .17, { a: a * .75, w: .04 }).line(.26, -1.14 + i * .17, .4, -1.14 + i * .17, { a: a * .75, w: .04 });
-        g.box(0, -.56, .88, .24, .04, { hi: 1, a: a, fill: .15 }).text('₹', -.28, -.56, .2, { hi: 1, a: a }).line(.02, -.56, .3, -.56, { hi: 1, a: a, w: .05 }); if (a > .5) qr(g, 0, -.24, .32, { a: (a - .5) * 2 });
+        g.box(0, -.56, .88, .24, .04, { hi: 1, a: a, fill: .15 }).text('$', -.28, -.56, .2, { hi: 1, a: a }).line(.02, -.56, .3, -.56, { hi: 1, a: a, w: .05 }); if (a > .5) qr(g, 0, -.24, .32, { a: (a - .5) * 2 });
       }); });
       solid(g, 0, -.68, 1.7, .4, .08, { w: .045, fill: .12 }); g.line(-.62, -.55, .62, -.55, { hi: 1, w: .04 }).disc(.64, -.74, .045, { hi: 1, a: .4 + .6 * g.wave(1.75) }).line(-.66, -.74, -.4, -.74, { a: .6 });
     },
     'image-to-text': function (g) {
       var u = g.loop(8), a = Math.min(1, (1 - u) * 9), f = Math.min(a, u * 9), x = g.mix(-.78, .78, part(g, u, .04, .44)), n = 0;
       [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var X = c[0] * .82, Y = -.32 + c[1] * .55; g.line(X - c[0] * .22, Y, X, Y, X, Y - c[1] * .22, { w: .05 }); });
-      ['अ', 'A', 'த', 'ગ'].forEach(function (c, i) { var X = -.51 + i * .34, d = part(g, u, .09 + i * .085, .19 + i * .085), Y = -.32 + (i % 2 ? .14 : -.14); g.at(X, Y, (g.rnd(i + 3) - .5) * .7, 1, function () { g.text(c, 0, 0, .36, { a: .45 }); }); if (d > 0) { n = i + 1; g.at(X, g.mix(Y, .62, d), (g.rnd(i + 3) - .5) * .7 * (1 - d), 1, function () { g.text(c, 0, 0, .36, { hi: 1, a: a }); }); } });
+      ['A', 'A', 'b', 'G'].forEach(function (c, i) { var X = -.51 + i * .34, d = part(g, u, .09 + i * .085, .19 + i * .085), Y = -.32 + (i % 2 ? .14 : -.14); g.at(X, Y, (g.rnd(i + 3) - .5) * .7, 1, function () { g.text(c, 0, 0, .36, { a: .45 }); }); if (d > 0) { n = i + 1; g.at(X, g.mix(Y, .62, d), (g.rnd(i + 3) - .5) * .7 * (1 - d), 1, function () { g.text(c, 0, 0, .36, { hi: 1, a: a }); }); } });
       g.line(x, -.8, x, .16, { hi: 1, w: .04, a: f * (1 - part(g, u, .42, .5)) }).line(-.8, .87, .8, .87, { a: .5 }).line(-.68 + n * .34, .46, -.68 + n * .34, .76, { hi: 1, a: f * (.3 + .7 * g.wave(1)) });
     },
     'krutidev-unicode': function (g) {
@@ -80,13 +80,13 @@
     'quotation-maker': function (g) {
       var u = g.loop(7), a = Math.min(1, (1 - u) * 8, u * 8), s = part(g, u, .16, .28), n = part(g, u, .28, .4);
       g.x.beginPath(); g.x.roundRect(-.86, -.86, 1.72, 1.08, .14); g.done({ w: .045, fill: .07 }); cut(g, function () { g.box(-.27, .245, .2, .13, 0, { w: 0, fill: 1 }); }); g.line(-.38, .22, -.46, .37, -.16, .22, { w: .045 });
-      g.text('₹900', 0, -.58, .34, { a: a * g.mix(1, .5, n) }).line(-.42, -.52, -.42 + .84 * s, -.52 - .1 * s, { hi: 1, w: .05, a: a * (s > 0) }).at(0, -.14, 0, .7 + .3 * n, function () { g.text('₹750', 0, 0, .5, { hi: 1, a: a * n }); });
+      g.text('$900', 0, -.58, .34, { a: a * g.mix(1, .5, n) }).line(-.42, -.52, -.42 + .84 * s, -.52 - .1 * s, { hi: 1, w: .05, a: a * (s > 0) }).at(0, -.14, 0, .7 + .3 * n, function () { g.text('$750', 0, 0, .5, { hi: 1, a: a * n }); });
       who(g, -.58, .68, .3); who(g, .58, .68 + .03 * Math.sin(Math.min(1, Math.max(0, (u - .45) * 4)) * 12.566), .3, { a: .7 });
     },
     'rent-receipt-maker': function (g) {
       var u = g.loop(6), a = 1 - part(g, u, .9, 1), y = g.mix(-.62, 0, part(g, u, .04, .42)), i;
       g.line(-.88, -.2, 0, -.88, .88, -.2, { w: .055 }).line(-.68, -.34, -.68, .3, -.52, .3, { w: .05 }).line(.68, -.34, .68, .3, .52, .3, { w: .05 }).ring(0, -.42, .13, { w: .04, fill: .15 }).line(-.52, .02, .52, .02, { hi: 1, w: .05 });
-      g.clip(0, .5, 2, .92, function () { g.at(0, y, 0, 1, function () { g.box(0, .42, .92, .9, .03, { w: .04, fill: .1, a: a }).text('₹', -.2, .34, .46, { hi: 1, a: a }).line(-.32, .7, .04, .7, { a: a * .7, w: .04 }).box(.24, .36, .26, .32, 0, { hi: 1, a: a, w: .04, dash: [.02, .06], fill: .25 }).line(.16, .7, .34, .7, { a: a * .7, w: .04 }); }); });
+      g.clip(0, .5, 2, .92, function () { g.at(0, y, 0, 1, function () { g.box(0, .42, .92, .9, .03, { w: .04, fill: .1, a: a }).text('$', -.2, .34, .46, { hi: 1, a: a }).line(-.32, .7, .04, .7, { a: a * .7, w: .04 }).box(.24, .36, .26, .32, 0, { hi: 1, a: a, w: .04, dash: [.02, .06], fill: .25 }).line(.16, .7, .34, .7, { a: a * .7, w: .04 }); }); });
     },
     'menu-card-maker': function (g) {
       var s = g.steps(3, 1.5), i, on;
@@ -111,7 +111,7 @@
       who(g, -.4, -.5, .22); g.line(-.12, -.58, .48, -.58, { w: .045 }).line(-.12, -.42, .26, -.42, { w: .045, a: .6 });
       g.text('+', -.3, -.14, .44).text('−', .3, -.14, .44);
       for (i = 0; i < 2; i++) { p = part(g, u, .02 + i * .05, .1 + i * .05); m = part(g, u, .14 + i * .05, .22 + i * .05); g.line(-.52, .08 + i * .13, -.52 + .44 * p, .08 + i * .13, { w: .06, a: a * (p > 0) }).line(.18, .08 + i * .13, .18 + (.26 - i * .1) * m, .08 + i * .13, { w: .06, a: a * .7 * (m > 0) }); }
-      g.box(0, .53, 1.08, .32, .05, { hi: 1, w: .045 }).box(-.54 + .54 * n, .53, 1.08 * n, .32, .05, { hi: 1, w: 0, fill: .35 * a }).text('₹', 0, .53, .28, { hi: 1, a: .3 + .7 * n * a });
+      g.box(0, .53, 1.08, .32, .05, { hi: 1, w: .045 }).box(-.54 + .54 * n, .53, 1.08 * n, .32, .05, { hi: 1, w: 0, fill: .35 * a }).text('$', 0, .53, .28, { hi: 1, a: .3 + .7 * n * a });
     },
     'screen-recorder': function (g) {
       var s = Math.floor(g.t % 10), x = -.42 + .24 * Math.sin(g.t * .785), y = -.1 + .12 * Math.sin(g.t * 1.571);
@@ -146,11 +146,11 @@
       var u = g.wave(5), i, x = g.mix(-.46, .46, u), y = -.24 - .4 * Math.sin(u * 3.1416);
       g.curve(function (v) { return [g.mix(-.46, .46, v), -.24 - .4 * Math.sin(v * 3.1416)]; }, { a: .5, dash: [.04, .08] });
       [-1, 1].forEach(function (d) { var on = g.ease(d < 0 ? 1 - u * 2.5 : u * 2.5 - 1.5); g.poly(0, .12, d * .45, -.02, d * .88, .02, d * .88, .74, d * .45, .7, 0, .86, { w: .05, fill: .08 }); for (i = 0; i < 3; i++) g.ring(d * .45 - .24, .2 + i * .18, .05, { w: .03 }).line(d * .45 - .1, .2 + i * .18, d * .45 + .22, .2 + i * .18, { w: .045, a: .7 }); g.disc(d * .45 - .24, .2, .05, { hi: 1, a: on }).line(d * .45 - .1, .2, d * .45 + .22, .2, { hi: 1, w: .055, a: on }); });
-      g.at(x, y, 0, 1, function () { cut(g, function () { g.disc(0, 0, .25); }); g.ring(0, 0, .25, { hi: 1, w: .05, fill: .18 }).text('₹', 0, 0, .32, { hi: 1 }); });
+      g.at(x, y, 0, 1, function () { cut(g, function () { g.disc(0, 0, .25); }); g.ring(0, 0, .25, { hi: 1, w: .05, fill: .18 }).text('$', 0, 0, .32, { hi: 1 }); });
     },
     'upi-qr-standee': function (g) {
       var u = g.loop(6), e = part(g, u, .04, .2) * (1 - part(g, u, .84, .98)), t = part(g, u, .36, .46) * (1 - part(g, u, .8, .86)), y = g.mix(-.8, .1, g.wave(1.5));
-      g.box(-.18, -.2, 1.2, 1.36, .07, { w: .05, fill: .05 }).poly(-.62, .5, .26, .5, .46, .84, -.82, .84, { w: .05, fill: .1 }); qr(g, -.18, -.28, .98); g.text('₹', -.18, .34, .22);
+      g.box(-.18, -.2, 1.2, 1.36, .07, { w: .05, fill: .05 }).poly(-.62, .5, .26, .5, .46, .84, -.82, .84, { w: .05, fill: .1 }); qr(g, -.18, -.28, .98); g.text('$', -.18, .34, .22);
       g.at(g.mix(.6, .52, e), g.mix(.4, .28, e), .1, 1, function () { solid(g, 0, 0, .54, 1, .08, { hi: 1, w: .045, fill: .1 }); if (t > 0) g.ring(0, -.04, .17 * t, { hi: 1, w: .04, fill: .25 }).trace([-.08, -.03, -.02, .04, .09, -.11], t, { hi: 1, w: .045 }); else g.line(-.17, g.mix(-.28, .28, g.wave(1.2)), .17, g.mix(-.28, .28, g.wave(1.2)), { hi: 1, a: e }); g.line(-.06, .4, .06, .4, { a: .7 }); });
     },
     'visiting-card-maker': function (g) {

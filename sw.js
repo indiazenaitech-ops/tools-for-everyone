@@ -4,7 +4,7 @@
 var CACHE = 'edu-apps-v1';
 /* Cache name stays the same on purpose: bumping it would wipe every app a school already opened offline.
    Network-first means updates arrive anyway; sw.js changing is enough to re-run install for new CORE files. */
-var CORE = ['./', './shared/edu.css', './shared/hub.css', './shared/edu.js', './shared/region.js', './shared/world.js', './shared/img/icon-96.png'];
+var CORE = ['./','./ai/app.css','./ai/js/main.js','./ai/js/own.js','./ai/js/brain.js','./ai/js/sound.js','./ai/js/strings.js','./ai/js/voice.js','./ai/js/pages.js','./ai/js/place.js','./ai/data/videos.json','./catalog/en.js','./shared/region.js','./shared/edu.css','./shared/edu.js','./shared/img/icon-96.png'];
 var CDN = /(^|\.)(cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|fonts\.bunny\.net)$/;
 
 self.addEventListener('install', function (e) {

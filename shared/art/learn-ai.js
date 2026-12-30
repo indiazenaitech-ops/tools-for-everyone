@@ -9,7 +9,7 @@ EDU_ART.add({
   'ai-dictionary': function (g) {
     var u = g.ease(g.loop(5) * 1.5), c = Math.cos(3.1416 * u), h = Math.sin(3.1416 * u), i, r = .3 + .05 * g.wave(2.5), x = g.x;
     [-1, 1].forEach(function (d) { g.poly(0, .8, d * .42, .66, d * .86, .72, d * .86, -.1, d * .42, -.16, 0, -.02, { w: .045, fill: .1 }); });
-    g.text('A', -.45, .28, .52).text('अ', .45, .28, .5); if (h > .02) g.poly(0, .8, c * .86, .72 - h * .2, c * .86, -.1 - h * .2, 0, -.02, { hi: 1, fill: .12, w: .03, a: Math.min(1, h * 3) });
+    g.text('A', -.45, .28, .52).text('A', .45, .28, .5); if (h > .02) g.poly(0, .8, c * .86, .72 - h * .2, c * .86, -.1 - h * .2, 0, -.02, { hi: 1, fill: .12, w: .03, a: Math.min(1, h * 3) });
     x.beginPath(); x.moveTo(0, -.56 - r); for (i = 1; i < 5; i++) x.quadraticCurveTo(0, -.56, Math.sin(i * 1.5708) * r, -.56 - Math.cos(i * 1.5708) * r); g.done({ hi: 1, fill: .5 });
     g.disc(-.5, -.6 + .06 * g.wave(3), .04).disc(.5, -.52 - .06 * g.wave(4), .04).disc(.34, -.8, .03).disc(-.32, -.38, .03);
   },
@@ -81,10 +81,10 @@ EDU_ART.add({
     P.forEach(function (a, k) { a.forEach(function (n, i) { var h = Math.max(0, 1 - Math.abs(u - k) * 1.6) * (k === 2 ? 1 - i * .8 : .5 + .5 * g.rnd(i + k * 9)); g.ring(n[0], n[1], .15, { w: .045, fill: .25 }); if (h) g.ring(n[0], n[1], .15, { hi: 1, w: .045, a: h, fill: .6 }); }); });
   },
   'next-word-predictor': function (g) {
-    var u = g.loop(6), k = g.ease(u * 5), w = g.ease((u - .2) * 4.6), f = g.ease((1 - u) * 9), W = ['क', 'ख', 'ग'];
+    var u = g.loop(6), k = g.ease(u * 5), w = g.ease((u - .2) * 4.6), f = g.ease((1 - u) * 9), W = ['A', 'B', 'C'];
     W.forEach(function (c, i) { g.box(-.69 + i * .46, -.55, .4, .46, .08, { w: .04, fill: .14 }).text(c, -.69 + i * .46, -.55, .28); }); g.box(.69, -.55, .4, .46, .08, { w: .035, a: .8, dash: [.07, .07] }); if (w < .5) g.line(.69, -.68, .69, -.42, { w: .04, a: g.ease(u * 12) * (1 - w * 2) });
-    [['घ', 1], ['च', .5], ['ट', .28]].forEach(function (c, i) { var y = .04 + i * .36, h = i === 0; g.box(-.69, y, .34, .3, .06, { w: .03, a: h ? 1 : .6 }).text(c[0], -.69, y, .2, { a: h ? 1 : .7 }); g.line(-.38, y, -.38 + 1.14 * c[1] * k * f + .01, y, { w: .11, hi: h, a: h ? .9 : .5 }); });
-    if (w > .01) { g.at(g.mix(-.69, .69, g.ease(w * 1.7)), g.mix(.04, -.55, g.ease(w * 1.8 - .8)), 0, 1, function () { g.box(0, 0, .4, .44, .08, { hi: 1, a: f * Math.min(1, w * 6), w: .045, fill: .25 }).text('घ', 0, 0, .28, { hi: 1, a: f * Math.min(1, w * 6) }); }); }
+    [['D', 1], ['F', .5], ['K', .28]].forEach(function (c, i) { var y = .04 + i * .36, h = i === 0; g.box(-.69, y, .34, .3, .06, { w: .03, a: h ? 1 : .6 }).text(c[0], -.69, y, .2, { a: h ? 1 : .7 }); g.line(-.38, y, -.38 + 1.14 * c[1] * k * f + .01, y, { w: .11, hi: h, a: h ? .9 : .5 }); });
+    if (w > .01) { g.at(g.mix(-.69, .69, g.ease(w * 1.7)), g.mix(.04, -.55, g.ease(w * 1.8 - .8)), 0, 1, function () { g.box(0, 0, .4, .44, .08, { hi: 1, a: f * Math.min(1, w * 6), w: .045, fill: .25 }).text('D', 0, 0, .28, { hi: 1, a: f * Math.min(1, w * 6) }); }); }
   },
   'prompt-builder': function (g) {
     var u = g.loop(7), f = g.ease((1 - u) * 8), i, n = 0, x = g.x;
@@ -108,7 +108,7 @@ EDU_ART.add({
     g.at(p[0], p[1], 0, 1.15, function () { var o = { hi: 1, a: f, w: .03, fill: .08 }; g.line(0, -.13, 0, -.19, o).box(0, 0, .28, .24, .06, o).disc(-.06, -.01, .022, o).disc(.06, -.01, .022, o); });
   },
   'spam-classifier-lab': function (g) {
-    var s = g.steps(2, 3.6), u = s[1], bad = s[0] === 0, f = g.ease(u * 9) * g.ease((1 - u) * 9), r = g.ease((u - .02) * 4), k = g.ease((u - .42) * 9) * f, W = bad ? ['₹', '!', '₹'] : ['A', '1', 'अ'], i;
+    var s = g.steps(2, 3.6), u = s[1], bad = s[0] === 0, f = g.ease(u * 9) * g.ease((1 - u) * 9), r = g.ease((u - .02) * 4), k = g.ease((u - .42) * 9) * f, W = bad ? ['$', '!', '$'] : ['A', '1', 'A'], i;
     g.at(0, (1 - r) * .5, 0, 1, function () { g.box(-.02, -.28, 1.14, 1, .06, { w: .04, a: f, fill: .1 }); for (i = 0; i < 3; i++) { var h = u * 6 > i + .8; g.text(W[i], -.36 + i * .34, -.5, .34, { hi: bad && h, a: f }); g.line(-.44 + i * .34, -.2, -.28 + i * .34, -.2, { w: .05, a: f * (h ? 1 : .3), hi: h && bad }); } });
     g.x.save(); g.x.globalCompositeOperation = 'destination-out'; g.x.globalAlpha = 1; g.x.beginPath(); g.x.moveTo(-.84, -.04); g.x.lineTo(0, .5); g.x.lineTo(.84, -.04); g.x.lineTo(.84, .84); g.x.lineTo(-.84, .84); g.x.fill(); g.x.restore();
     g.poly(-.84, -.04, 0, .5, .84, -.04, .84, .84, -.84, .84, { w: .05, fill: .14 }).line(-.8, .8, -.24, .36, { a: .6 }).line(.8, .8, .24, .36, { a: .6 });
@@ -118,7 +118,7 @@ EDU_ART.add({
     var i, h, u = g.loop(6), s = g.steps(3, 2);
     g.box(-.42, -.3, .44, .9, .22, { w: .05, fill: .16 }).line(-.6, -.42, -.42, -.42, { w: .03, a: .6 }).line(-.6, -.24, -.42, -.24, { w: .03, a: .6 }).line(-.6, -.06, -.42, -.06, { w: .03, a: .6 }); g.arc(-.42, -.08, .4, 0, 3.1416, { w: .05 }).line(-.42, .32, -.42, .72, { w: .05 }).line(-.68, .76, -.16, .76, { w: .06 });
     for (i = 0; i < 3; i++) { h = .1 + .2 * g.wave(1.3, -i * .22) + .08 * g.wave(.9, i * .4); g.line(.14 + i * .13, -.2 - h, .14 + i * .13, -.2 + h, { hi: 1, w: .055 }); }
-    g.at(.69, -.16, 0, .85 + .15 * g.ease(s[1] * 5), function () { g.text(['अ', 'A', 'த'][s[0]], 0, 0, .46, { hi: 1, a: g.ease(Math.min(s[1], 1 - s[1]) * 8) }); }); g.line(.5, .2, .88, .2, { w: .045 });
+    g.at(.69, -.16, 0, .85 + .15 * g.ease(s[1] * 5), function () { g.text(['A', 'A', 'b'][s[0]], 0, 0, .46, { hi: 1, a: g.ease(Math.min(s[1], 1 - s[1]) * 8) }); }); g.line(.5, .2, .88, .2, { w: .045 });
     g.poly(.18, .5, .3, .5, .46, .36, .46, .84, .3, .7, .18, .7, { w: .04, fill: .2 }); for (i = 0; i < 2; i++) g.arc(.46, .6, .16 + i * .16, -.8, .8, { hi: 1, w: .04, a: .25 + .75 * g.wave(2, -i * .25) });
   },
   'teachable-machine': function (g) {
@@ -128,7 +128,7 @@ EDU_ART.add({
     [m, 1 - m].forEach(function (v, i) { var y = .5 + i * .28; g.text('AB'[i], -.72, y, .24, { hi: v > .5 }).box(.12, y, 1.36, .17, .085, { w: .025, a: .5 }); g.line(-.48, y, -.48 + 1.2 * (.08 + .88 * v), y, { w: .1, hi: v > .5, a: .9 }); });
   },
   'tokenizer-lab': function (g) {
-    var u = g.loop(7), f = g.ease((1 - u) * 8), T = ['न', 'म', 'स्ते'], W = [.42, .42, .64], cut = [g.ease((u - .1) * 11), g.ease((u - .24) * 11)], x = [-.74 + .21, -.32 + .21, .1 + .32], q = [cut[0] * -.12 * f, 0, cut[1] * .12 * f], sx = u < .15 ? g.mix(-.6, -.32, g.ease(u * 8)) : u < .4 ? g.mix(-.32, .1, g.ease((u - .16) * 9)) : g.mix(.1, .56, g.ease((u - .42) * 5)), o = .3 * Math.abs(Math.cos(g.t * 4)) + .12, sa = g.ease(u * 10) * g.ease((.66 - u) * 9);
+    var u = g.loop(7), f = g.ease((1 - u) * 8), T = ['t', 'o', 'ys'], W = [.42, .42, .64], cut = [g.ease((u - .1) * 11), g.ease((u - .24) * 11)], x = [-.74 + .21, -.32 + .21, .1 + .32], q = [cut[0] * -.12 * f, 0, cut[1] * .12 * f], sx = u < .15 ? g.mix(-.6, -.32, g.ease(u * 8)) : u < .4 ? g.mix(-.32, .1, g.ease((u - .16) * 9)) : g.mix(.1, .56, g.ease((u - .42) * 5)), o = .3 * Math.abs(Math.cos(g.t * 4)) + .12, sa = g.ease(u * 10) * g.ease((.66 - u) * 9);
     T.forEach(function (c, i) { g.box(x[i] + q[i], .1, W[i], .56, .05, { w: .045, fill: .16 }).text(c, x[i] + q[i], .1, .38); var on = i === 0 ? cut[0] : cut[1], X = [-.55, 0, .55][i]; if (on * f > .01) g.line(x[i] + q[i], .46, X, .6, { a: on * f * .6, w: .025 }).box(X, .74, .4, .26, .13, { hi: 1, a: on * f, w: .035, fill: .2 }).text(['7', '24', '91'][i], X, .74, .18, { hi: 1, a: on * f }); });
     if (sa > .01) g.at(sx, -.4, 0, 1, function () { [-1, 1].forEach(function (d) { g.at(0, 0, d * o, 1, function () { g.line(0, .28, 0, -.2, { hi: 1, w: .05, a: sa }).ring(d * .07, -.32, .11, { hi: 1, w: .045, a: sa }); }); }); });
   },

@@ -204,7 +204,7 @@ EDU_ART.add({
     g.disc(Math.cos(th) * .45, Math.sin(th) * .47 + .02, .035, { hi: 1 });
   },
   'word-search': function (g) {
-    var R = ['कमलपश', 'रबगनह', 'जटतकद', 'सडचखम', 'नगरयव'], W = [[0, 0, 2, 0], [1, 1, 3, 3], [4, 0, 4, 2], [0, 4, 2, 4]], u = g.loop(9) * 5, a = Math.min(1, (5 - u) * 4), C = function (n) { return (n - 2) * .355; }, r, c;
+    var R = ['SUNKM', 'RCLIA', 'TOAEP', 'BNYTG', 'SEAWD'], W = [[0, 0, 2, 0], [1, 1, 3, 3], [4, 0, 4, 2], [0, 4, 2, 4]], u = g.loop(9) * 5, a = Math.min(1, (5 - u) * 4), C = function (n) { return (n - 2) * .355; }, r, c;
     W.forEach(function (w, i) { var v = g.ease((u - .15 - i) * 1.5); if (v <= 0) return; var x = C(w[0]), y = C(w[1]), X = C(w[2]), Y = C(w[3]), d = Math.atan2(Y - y, X - x), L = Math.hypot(X - x, Y - y) * v, hot = u < i + 1; g.at(x, y, d, 1, function () { g.box(L / 2, 0, L + .3, .3, .15, { hi: hot, w: .04, fill: hot ? .28 : .22, a: a }); }); });
     for (r = 0; r < 5; r++) for (c = 0; c < 5; c++) { var on = W.some(function (w, i) { var n = Math.max(w[2] - w[0], w[3] - w[1]), dx = Math.sign(w[2] - w[0]), dy = Math.sign(w[3] - w[1]); for (var k = 0; k <= n; k++) if (u > i + .2 && w[0] + dx * k === c && w[1] + dy * k === r && g.ease((u - .15 - i) * 1.5) >= k / n) return true; }); g.text(R[r][c], C(c), C(r), .22, { a: .75 }); if (on) g.text(R[r][c], C(c), C(r), .22, { hi: 1, a: a }); }
   },
@@ -258,7 +258,7 @@ EDU_ART.add({
   },
   /* Name, Place, Animal, Thing: a letter tile tumbles from one letter to the next, and the four boxes of the sheet below fill one after the other: a face, a house, a cat, a cup */
   'name-place-animal-thing': function (g) {
-    var T = 8, u = g.loop(T) * T, n = Math.floor(g.t / T) % 3, L = ['A', 'क', 'M'], B = ['R', 'त', 'S'], X = [-.66, -.22, .22, .66], i;
+    var T = 8, u = g.loop(T) * T, n = Math.floor(g.t / T) % 3, L = ['A', 'S', 'M'], B = ['R', 'T', 'S'], X = [-.66, -.22, .22, .66], i;
     var span = function (a, b) { return g.ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); }, off = span(7.1, 7.7);
     /* the tile: three quick turns, then the letter stays */
     var turn = Math.min(1, u / 1.3), k = turn * 3, flip = turn < 1 ? Math.abs(Math.cos(Math.PI * k)) : 1, still = turn >= 1, s = still ? L[n] : k < .5 ? L[(n + 2) % 3] : k < 1.5 ? B[n] : k < 2.5 ? B[(n + 1) % 3] : L[n];

@@ -28,7 +28,7 @@ EDU_ART.add({
   'phishing-spotter': function (g) {
     var s = (g.wave(5) - .5) * .14, f = g.wave(6, .1), x = g.mix(.52, .36, f), y = .56 + .04 * Math.sin(g.t * 1.6), w = .07 * Math.sin(g.t * 4.2);
     g.at(-.2, -.95, s, 1, function () { g.line(0, .06, 0, .98, { w: .035 }).ring(0, 1.02, .05, { w: .035 }); g.x.beginPath(); g.x.moveTo(0, 1.07); g.x.lineTo(0, 1.42); g.x.arc(-.22, 1.42, .22, 0, Math.PI); g.x.lineTo(-.44, 1.32); g.done({ hi: 1, w: .06 }); g.line(-.44, 1.3, -.32, 1.43, { hi: 1, w: .05 });
-      g.x.save(); g.x.globalCompositeOperation = 'destination-out'; g.x.globalAlpha = 1; g.x.fillRect(-.52, .3, 1.04, .6); g.x.restore(); g.poly(-.52, .28, .52, .28, .52, .84, -.08, .84, -.26, 1.02, -.26, .84, -.52, .84, { w: .05, fill: .14 }).text('₹', -.2, .56, .42, { hi: 1 }).line(.04, .48, .36, .48, { w: .05 }).line(.04, .64, .26, .64, { w: .05 }); });
+      g.x.save(); g.x.globalCompositeOperation = 'destination-out'; g.x.globalAlpha = 1; g.x.fillRect(-.52, .3, 1.04, .6); g.x.restore(); g.poly(-.52, .28, .52, .28, .52, .84, -.08, .84, -.26, 1.02, -.26, .84, -.52, .84, { w: .05, fill: .14 }).text('$', -.2, .56, .42, { hi: 1 }).line(.04, .48, .36, .48, { w: .05 }).line(.04, .64, .26, .64, { w: .05 }); });
     g.at(x, y, 0, 1.12, function () { g.x.beginPath(); g.x.moveTo(-.28, 0); g.x.quadraticCurveTo(-.02, -.28, .22, 0); g.x.quadraticCurveTo(-.02, .28, -.28, 0); g.done({ w: .045, fill: .2 }); g.poly(.2, 0, .32, -.13 + w, .32, .13 + w, { w: .04, fill: .2 }).disc(-.13, -.04, .03, { hi: 1 }); });
   },
   /* the kind boss at work: the mask slips */

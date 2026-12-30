@@ -80,7 +80,7 @@
     'emi-savings-calculator': function (g) {
       var n = 6, s = g.steps(n + 1, 1), k = s[0], f = g.ease((s[1] - .3) / .7), i, x, h, o = k === n ? 1 - f : k === 0 ? g.ease(s[1] * 4) : 1; function top(i) { return -.42 + i * .21; } function X(i) { return -.72 + i * .29; }
       for (i = 0; i < n; i++) { var y = top(i), q = g.ease(s[1] * 4), now = i === k ? q : i === k - 1 ? 1 - q : 0, past = i < k ? (k === n ? 1 - f : 1) : 0; g.box(X(i), (y + .88) / 2, .22, .88 - y, .03, { w: .035, fill: .1, a: g.mix(1, .4, past) * (1 - now * .9) }); if (now) g.box(X(i), (y + .88) / 2, .22, .88 - y, .03, { hi: 1, w: .035, fill: .35, a: now }); }
-      i = Math.min(k, n - 1); x = k < n - 1 ? g.mix(X(k), X(k + 1), f) : X(i); h = k < n - 1 ? g.mix(top(k), top(k + 1), f * f) - .55 * f * (1 - f) : top(i); g.at(x, h - .24, 0, 1, function () { g.ring(0, 0, .2, { hi: 1, w: .045, fill: .15, a: o }).text('₹', 0, .01, .28, { hi: 1, a: o }); });
+      i = Math.min(k, n - 1); x = k < n - 1 ? g.mix(X(k), X(k + 1), f) : X(i); h = k < n - 1 ? g.mix(top(k), top(k + 1), f * f) - .55 * f * (1 - f) : top(i); g.at(x, h - .24, 0, 1, function () { g.ring(0, 0, .2, { hi: 1, w: .045, fill: .15, a: o }).text('$', 0, .01, .28, { hi: 1, a: o }); });
     },
     'form-photo-resizer': function (g) {
       var e = g.ease(g.wave(6, .07) * 1.3 - .15), k = g.mix(1, .56, e), h = 1.16 * k; g.box(-.14, -.28, 1.0, 1.16, .05, { a: .4, dash: [.06, .07], w: .025 }).box(-.14, .63, 1.0, .42, .05, { a: .4, dash: [.06, .07], w: .025 });
@@ -186,7 +186,7 @@
       for (i = 0; i < 3; i++) { x = X[i]; for (n = 0, j = 0; j < 6; j++) if (T[j] === i) n += j < s[0] ? 1 : j === s[0] ? g.ease((s[1] - .68) / .3) : 0; add = .1 + .15 * n * o; g.line(x * .36, i === 1 ? -.32 : -.44, x, -.1, { w: .035, a: .5, dash: [.03, .08] });
         g.box(x, .84 - add / 2, .42, add, .04, { w: .015, hi: 1, fill: .4 }).box(x, .46, .52, .86, .13, { w: .05, fill: .06 }).box(x, 0, .44, .09, .04, { w: .045 }); g.at(x, .33, 0, 1, function () { I[i]({ w: .035 }); }); }
       if (s[0] < 6 && f < 1.1) g.disc(g.mix(0, X[c], g.ease(f)), g.mix(-.55, -.06, f), .075, { hi: 1, a: Math.min(1, f * 5, (1.1 - f) * 8) });
-      over(g, 'ring', [0, -.6, .28 + .015 * Math.sin(g.t * 2 * PI / 1.3)], { hi: 1, w: .05, fill: .18 }); g.text('₹', 0, -.59, .38, { hi: 1 });
+      over(g, 'ring', [0, -.6, .28 + .015 * Math.sin(g.t * 2 * PI / 1.3)], { hi: 1, w: .05, fill: .18 }); g.text('$', 0, -.59, .38, { hi: 1 });
     },
     'monthly-hisab': function (g) {
       var n = g.loop(9) * 24, o = 1 - g.ease((g.loop(9) - .92) / .07), i, x, y; g.box(.14, -.1, 1.46, 1.5, .1, { w: .05, fill: .05 }).line(-.59, -.5, .87, -.5, { w: .04 }).line(-.25, -.92, -.25, -.76, { w: .06 }).line(.53, -.92, .53, -.76, { w: .06 });
@@ -314,12 +314,12 @@ EDU_ART.add({
     var u = g.loop(8), o = 1 - g.ease((u - .9) / .09), c, i, x, n, k, y, f, h; g.line(-.88, .84, .88, .84, { w: .045 });
     for (c = 0; c < 3; c++) { x = -.58 + c * .58; n = [3, 5, 9][c]; k = g.ease(u / .5) * n; h = c === 2;
       for (i = 0; i < n; i++) { f = g.ease(k - i); if (f <= 0) break; y = .72 - i * .14 - (1 - f) * .12; g.x.beginPath(); g.x.ellipse(x, y, .23, .07, 0, i === Math.ceil(k) - 1 ? -3.1416 : 0, 3.1416); g.done({ hi: h, w: .04, a: f * o, fill: .1 }).line(x - .23, y, x - .23, y - .06, { hi: h, w: .04, a: f * o }).line(x + .23, y, x + .23, y - .06, { hi: h, w: .04, a: f * o }); }
-      y = .72 - k * .14; g.text('₹', x, y - .22, .26, { hi: h, a: o * Math.min(1, k) }); }
+      y = .72 - k * .14; g.text('$', x, y - .22, .26, { hi: h, a: o * Math.min(1, k) }); }
   },
   'shagun-register': function (g) {
     var p = g.ease(g.wave(5.6, .04) * 1.3 - .1), y = g.mix(.2, -.42, p), i;
-    g.clip(0, -.5, 1.9, .84, function () { g.box(0, y, 1.24, .82, .05, { hi: 1, w: .045, fill: .1 }).text('₹', -.4, y - .2, .3, { hi: 1 }).ring(.02, y - .2, .13, { hi: 1, w: .035 }).line(.3, y - .26, .5, y - .26, { hi: 1, w: .04 }).line(.3, y - .14, .5, y - .14, { hi: 1, w: .04 }); });
-    g.box(0, .38, 1.72, .98, .08, { w: .05, fill: .1 }).ring(0, .38, .27, { w: .045, fill: .2 }).text('₹1', 0, .38, .27);
+    g.clip(0, -.5, 1.9, .84, function () { g.box(0, y, 1.24, .82, .05, { hi: 1, w: .045, fill: .1 }).text('$', -.4, y - .2, .3, { hi: 1 }).ring(.02, y - .2, .13, { hi: 1, w: .035 }).line(.3, y - .26, .5, y - .26, { hi: 1, w: .04 }).line(.3, y - .14, .5, y - .14, { hi: 1, w: .04 }); });
+    g.box(0, .38, 1.72, .98, .08, { w: .05, fill: .1 }).ring(0, .38, .27, { w: .045, fill: .2 }).text('$1', 0, .38, .27);
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (f) { for (i = 0; i < 3; i++) g.arc(f[0] * .86, .38 + f[1] * .49, .14 + i * .1, Math.atan2(-f[1], -f[0]) - .7, Math.atan2(-f[1], -f[0]) + .7, { w: .03, a: .8 - i * .15 }); });
   },
   'shopping-calculator': function (g) {
@@ -348,7 +348,7 @@ EDU_ART.add({
   },
   'split-bill': function (g) {
     var w = g.ease(g.wave(5, .02) * 1.5 - .25), d = .13 * w, i, a;
-    for (i = 0; i < 3; i++) { a = i * 2.0944 - 2.618; g.at(d * Math.cos(a), d * Math.sin(a) - .1, 0, 1, function () { g.x.beginPath(); g.x.moveTo(0, 0); g.x.arc(0, 0, .35, a - 1.0472, a + 1.0472); g.x.closePath(); g.done({ hi: 1, w: .045, fill: .16 }); g.text('₹', .21 * Math.cos(a), .21 * Math.sin(a), .2, { hi: 1, a: w }); }); }
+    for (i = 0; i < 3; i++) { a = i * 2.0944 - 2.618; g.at(d * Math.cos(a), d * Math.sin(a) - .1, 0, 1, function () { g.x.beginPath(); g.x.moveTo(0, 0); g.x.arc(0, 0, .35, a - 1.0472, a + 1.0472); g.x.closePath(); g.done({ hi: 1, w: .045, fill: .16 }); g.text('$', .21 * Math.cos(a), .21 * Math.sin(a), .2, { hi: 1, a: w }); }); }
     [[-.66, -.72], [.66, -.72], [0, .63]].forEach(function (p) { g.ring(p[0], p[1], .13, { w: .045, fill: .15 }).arc(p[0], p[1] + .36, .22, -2.9, -.24, { w: .045, fill: .15 }); });
   },
   'sur-taal-trainer': function (g) {
@@ -356,7 +356,7 @@ EDU_ART.add({
       g.oval(x, y, r, r * .32, { w: .05, fill: .08 }).oval(x, y, r * .42, r * .14, { hi: on, fill: .9 }); g.x.beginPath(); g.x.moveTo(x - r, y); g.x.bezierCurveTo(x - r * b, y + h * .5, x - r * b, y + h, x - r * .5, y + h); g.x.lineTo(x + r * .5, y + h); g.x.bezierCurveTo(x + r * b, y + h, x + r * b, y + h * .5, x + r, y); g.done({ w: .05, fill: .08 });
       for (i = -1; i < 2; i++) g.line(x + i * r * .62, y + r * (i ? .28 : .34), x + i * r * .5, y + h * .94, { w: .03, a: .6 }); if (on) { g.oval(x, y, r * (.5 + .7 * s[1]), r * (.16 + .24 * s[1]), { hi: 1, a: 1 - s[1], w: .04 }); } };
     D(-.44, .06, .4, .74, 1.3, !side); D(.46, .0, .32, .84, 1.2, side);
-    g.text(['सा', 'रे', 'ग', 'म'][s[0]], side ? .46 : -.44, -.36 - .22 * g.ease(s[1]), .42, { hi: 1, a: Math.min(1, s[1] * 6, (1 - s[1]) * 5) });
+    g.text(['Do', 'Re', 'Mi', 'Fa'][s[0]], side ? .46 : -.44, -.36 - .22 * g.ease(s[1]), .42, { hi: 1, a: Math.min(1, s[1] * 6, (1 - s[1]) * 5) });
   },
   'tailor-book': function (g) {
     var k = g.mix(-.12, .46, g.ease(g.wave(5, .02) * 1.2)), x, i;
@@ -413,7 +413,7 @@ EDU_ART.add({
     var u = g.loop(6), o = 1 - g.ease((u - .9) / .09), i, h, k; g.box(-.56, -.2, .4, .84, .2, { w: .055, fill: .12 }).line(-.68, -.3, -.56, -.3, { w: .035, a: .7 }).line(-.68, -.16, -.56, -.16, { w: .035, a: .7 }).arc(-.56, -.02, .34, .1, 3.04, { w: .05 }).line(-.56, .34, -.56, .62, { w: .055 }).line(-.78, .64, -.34, .64, { w: .06 });
     for (i = 0; i < 7; i++) { h = .08 + .24 * g.rnd(i + 2) * (.35 + .65 * g.wave(1.5 + g.rnd(i) * .8, g.rnd(i + 9))); g.line(-.06 + i * .15, -.5 - h, -.06 + i * .15, -.5 + h, { w: .065 }); }
     g.line(.39, -.1, .39, .1, { w: .045 }).line(.29, .01, .39, .11, .49, .01, { w: .045 });
-    for (i = 0; i < 3; i++) { k = g.ease((u - .04 - i * .11) / .1) * o; g.text(['अ', 'A', 'க'][i], .04 + i * .34, .4 + .08 * (1 - k), .36, { hi: 1, a: k }); } k = g.ease((u - .36) / .2); if (k > 0) g.line(-.1, .76, -.1 + .96 * k, .76, { hi: 1, w: .055, a: o });
+    for (i = 0; i < 3; i++) { k = g.ease((u - .04 - i * .11) / .1) * o; g.text(['A', 'A', 'b'][i], .04 + i * .34, .4 + .08 * (1 - k), .36, { hi: 1, a: k }); } k = g.ease((u - .36) / .2); if (k > 0) g.line(-.1, .76, -.1 + .96 * k, .76, { hi: 1, w: .055, a: o });
   },
   'wedding-planner': function (g) {
     var s = g.steps(5, 1.1), w = .035 * Math.sin(g.t * 1.6), i, x, k; g.x.beginPath(); g.x.moveTo(-.88, -.44); g.x.quadraticCurveTo(-.3, -.52, 0, -.88); g.x.quadraticCurveTo(.3, -.52, .88, -.44); g.x.closePath(); g.done({ w: .05, fill: .12 });

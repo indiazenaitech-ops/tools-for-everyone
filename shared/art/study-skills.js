@@ -55,7 +55,7 @@ EDU_ART.add({
     g.at(g.mix(a[0], b[0], m) + wob, g.mix(a[1], b[1], m), -.5, 1, function () { g.poly(.02, 0, .14, -.075, .46, -.075, .46, .075, .14, .075, { w: .035, hi: 1, fill: .4 }).line(.14, -.075, .14, .075, { w: .03, hi: 1 }); });
   },
   'typing-tutor': function (g) {
-    var s = g.steps(6, 1.05), Q = [[0, 1, 'A'], [1, 4, 'क'], [0, 5, 'B'], [2, 2, 'ख'], [1, 1, 'C']], i, r, c, last = s[0] === 5, f = last ? 1 - g.ease(s[1] * 2) : 1, q = Q[s[0]], P = function (r, c) { return [(r % 2 ? -.56 : -.7) + c * .28, .02 + r * .25]; };
+    var s = g.steps(6, 1.05), Q = [[0, 1, 'A'], [1, 4, 'F'], [0, 5, 'B'], [2, 2, 'J'], [1, 1, 'C']], i, r, c, last = s[0] === 5, f = last ? 1 - g.ease(s[1] * 2) : 1, q = Q[s[0]], P = function (r, c) { return [(r % 2 ? -.56 : -.7) + c * .28, .02 + r * .25]; };
     g.box(0, .36, 1.8, 1.08, .1, { w: .045, fill: .05 });
     for (r = 0; r < 3; r++) for (c = 0; c < 6 - r % 2; c++) { var p = P(r, c), h = q && q[0] === r && q[1] === c ? g.ease(Math.min(s[1] * 5, (1 - s[1]) * 5)) : 0; g.box(p[0], p[1] + .02 * h, .21, .18, .04, { w: .028, fill: .15 }); if (h) g.box(p[0], p[1] + .02 * h, .21, .18, .04, { hi: 1, a: h, w: .045, fill: .8 }); }
     g.box(0, .76, .9, .14, .05, { w: .03, fill: .15 });
