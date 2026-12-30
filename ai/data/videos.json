@@ -1,10 +1,10 @@
 [
-{"id":"YqjCjfTzBSw","lang":"en","cat":"claude","title":"Claude AI Full Course for Beginners (35 Minutes, 30+ Real Tasks, No Coding)","min":35,"app":"","from":""},
-{"id":"bLMKevonnRQ","lang":"en","cat":"how","title":"How AI Chatbots Actually Work: The One Trick Behind Every Answer","min":9,"app":"","from":""},
-{"id":"5S_aMxlrPlk","lang":"en","cat":"how","title":"If AI Agents Had a Group Chat (How AI Agents Really Work)","min":19,"app":"","from":""},
-{"id":"PhjlveaBG7Y","lang":"en","cat":"how","title":"How AI Image Generators Work: From Pure Noise to a Picture","min":20,"app":"","from":""},
-{"id":"TdA0A1TP6vg","lang":"en","cat":"how","title":"How Apps Know What You Want to Watch: Recommendation Algorithms Explained","min":20,"app":"","from":""},
-{"id":"fZRbcA6GcAo","lang":"en","cat":"safe","title":"How Deepfakes and Voice Cloning Work: And How to Protect Your Family","min":19,"app":"","from":""},
-{"id":"-kmmAHC4V74","lang":"en","cat":"how","title":"How the Internet Actually Works: What Happens When You Press Enter","min":19,"app":"","from":""},
-{"id":"wN1n04Zt854","lang":"en","cat":"how","title":"How GPS Works: How Your Phone Knows Where You Are (Explained Simply)","min":20,"app":"","from":""}
+{"id":"YqjCjfTzBSw","lang":"en","cat":"claude","date":"2026-10-09","title":"Claude AI Full Course for Beginners (35 Minutes, 30+ Real Tasks, No Coding)","min":35,"app":"","from":""},
+{"id":"bLMKevonnRQ","lang":"en","cat":"how","date":"2026-11-20","title":"How AI Chatbots Actually Work: The One Trick Behind Every Answer","min":9,"app":"","from":""},
+{"id":"5S_aMxlrPlk","lang":"en","cat":"how","date":"2026-11-23","title":"If AI Agents Had a Group Chat (How AI Agents Really Work)","min":19,"app":"","from":""},
+{"id":"PhjlveaBG7Y","lang":"en","cat":"how","date":"2026-11-21","title":"How AI Image Generators Work: From Pure Noise to a Picture","min":20,"app":"","from":""},
+{"id":"TdA0A1TP6vg","lang":"en","cat":"how","date":"2026-11-28","title":"How Apps Know What You Want to Watch: Recommendation Algorithms Explained","min":20,"app":"","from":""},
+{"id":"fZRbcA6GcAo","lang":"en","cat":"safe","date":"2026-11-30","title":"How Deepfakes and Voice Cloning Work: And How to Protect Your Family","min":19,"app":"","from":""},
+{"id":"-kmmAHC4V74","lang":"en","cat":"how","date":"2026-11-22","title":"How the Internet Actually Works: What Happens When You Press Enter","min":19,"app":"","from":""},
+{"id":"wN1n04Zt854","lang":"en","cat":"how","date":"2026-11-24","title":"How GPS Works: How Your Phone Knows Where You Are (Explained Simply)","min":20,"app":"","from":""}
 ]
