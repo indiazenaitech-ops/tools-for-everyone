@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://toolsforeveryone.ai/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/ai-basics-quiz/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/ai-dictionary/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/ai-around-us/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/ai-project-cycle/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/chatbot-builder/</loc><lastmod>2026-12-31</lastmod></url>
@@ -27,6 +28,8 @@
   <url><loc>https://toolsforeveryone.ai/apps/whiteboard/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/handwriting-practice-sheets/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/id-card-maker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/lesson-plan-maker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/marks-report-card/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/name-picker/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/qr-code-maker/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/question-paper-maker/</loc><lastmod>2026-12-31</lastmod></url>
@@ -84,7 +87,10 @@
   <url><loc>https://toolsforeveryone.ai/apps/typing-tutor/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/face-blur/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/password-checker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/phishing-spotter/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/workplace-scam-drill/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/barcode-label-maker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/cash-counter/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/gst-calculator/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/image-to-text/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/invoice-maker/</loc><lastmod>2026-12-31</lastmod></url>
@@ -110,6 +116,7 @@
   <url><loc>https://toolsforeveryone.ai/apps/stylish-text/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/utm-link-builder/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/video-cutter/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/whatsapp-business-kit/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/thumbnail-maker/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/age-date-calculator/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/photo-enhancer/</loc><lastmod>2026-12-31</lastmod></url>
@@ -121,6 +128,7 @@
   <url><loc>https://toolsforeveryone.ai/apps/document-scanner/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/duty-roster/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/electricity-bill-calculator/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/emergency-card/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/emi-savings-calculator/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/grocery-list/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/guitar-chords/</loc><lastmod>2026-12-31</lastmod></url>
@@ -168,6 +176,7 @@
   <url><loc>https://toolsforeveryone.ai/apps/yoga-timer/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/ab-test-calculator/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/chart-maker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://toolsforeveryone.ai/apps/data-cleaning-lab/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/csv-data-explorer/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/csv-join-merge/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://toolsforeveryone.ai/apps/json-csv-converter/</loc><lastmod>2026-12-31</lastmod></url>
