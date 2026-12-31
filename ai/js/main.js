@@ -28,7 +28,7 @@ let scene = null, brain = null, apps = [], videos = [], bySlug = new Map(), byVi
 const L = () => STR[lang], base = () => (lang === 'en' ? '/' : '/' + lang + '/');
 /* a category is a card too (type 'cat'): its topic page, for whoever opens it as a link, and its picture */
 const HUB = { 'learn-ai': 'learn-ai', everyday: 'everyday-tools', business: 'business-tools', marketing: 'marketing-tools', 'teacher-tools': 'teacher-tools', 'study-skills': 'study-tools', math: 'maths-tools', science: 'science-labs', coding: 'coding-practice', languages: 'language-learning', data: 'data-tools', 'digital-safety': 'online-safety', games: 'games', team: 'team-games' };
-const href = it => it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/';
+const href = it => it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/' + (it.part ? '#' + it.part : '');
 const name = it => it.type === 'cat' ? L().cats[it.cat] : it.type === 'video' ? byVid.get(it.id).title : bySlug.get(it.slug).title[lang];
 
 /* ---------- data ---------- */
@@ -103,6 +103,7 @@ function present(r, said, held) {
     if (!scene || reader) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', clear));
     r.items.forEach(it => { const li = document.createElement('li'), a = link(it, name(it)); a.onfocus = () => scene && scene.focus(it.slug || it.id); a.onblur = () => scene && scene.focus(null); li.append(a); hits.append(li); });
   } else if (said) acts.append(button(L().ui.clear, 'quiet', clear));
+  if (r.page) { const a = document.createElement('a'); a.className = 'btn hot late'; a.href = base() + r.page.href; a.textContent = r.page.name; acts.prepend(a); }        /* a festival's date: its place on the page with all of them. In place of the ordinary Open button (late): two fit beside each other */
   if (r.retry) acts.replaceChildren(...acts.querySelectorAll('.late'), ...retry());        /* two buttons fit beside each other on a phone, three do not */
   if (offer && !said && !r.items.length && !acts.children.length) acts.append(mover()); tries(!r.items.length); measure();
 }
@@ -159,10 +160,11 @@ function ask(text, spoken, guesses) {        /* guesses: what else the microphon
   const you = $('#you'); you.hidden = false; you.textContent = text; setState('thinking');
   if (view !== 'talk') go('talk');
   setTimeout(async () => {
-    if (id !== job) return; const look = () => brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 });
-    await within(facts(), 2500, null); if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
-    if (r.hint && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
-    if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } r.retry = spoken && r.hint;
+    if (id !== job) return; const look = () => { try { return brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 }); } catch (e) { console.error(e); return { say: L().unknown, items: [] }; } };        /* never left thinking */
+    await within(facts(), 4000, null); if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
+    if ((r.hint || r.cover < 1) && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
+    if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } const W = facts.got && facts.got.ways, en = W && brain.inWords(text, lang); if (W) r.items = r.items.map(it => (it.type === 'tool' ? { ...it, part: W.part(it.slug, text, en) } : it));        /* "sip calculator": the tool opens at that part */
+    r.retry = spoken && r.hint; if (a.href && !r.say) r.say = L().opening;
     if (a.stop) return home();
     if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
     if (a.go === 'voice') return go('voice', true);
@@ -327,10 +329,10 @@ function countVisit() {
   const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; document.head.append(s); };
   add('/shared/firebase-config.js', () => { window.EDU = { lang }; add('/shared/visits.js', () => { delete window.EDU; }); });
 }
-/* the page keeps working without internet, like the rest of the site (sw.js) */
+/* the page keeps working without internet, like the rest of the site (sw.js); the rules that know a tool by people's words come with facts(), so the list waits for them */
 function offline() {
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return; const first = !navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('/sw.js').then(() => first && navigator.serviceWorker.ready).then(r => { if (r && r.active) r.active.postMessage({ type: 'edu-cache', urls: [location.origin + location.pathname, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin + '/') && !/\.mp3/.test(u))] }); }).catch(() => { });
+  navigator.serviceWorker.register('/sw.js').then(() => first && navigator.serviceWorker.ready).then(async r => { if (r) await facts(); if (r && r.active) r.active.postMessage({ type: 'edu-cache', urls: [location.origin + location.pathname, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin + '/') && !/\.mp3/.test(u))] }); }).catch(() => { });
 }
 
 /* ---------- start ---------- */
